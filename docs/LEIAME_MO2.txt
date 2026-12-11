@@ -1,0 +1,16 @@
+AudioHead 1.1.0 - VERSAO DE TESTE
+Fallout 4 1.10.163 (Old Gen) + F4SE 0.6.23
+
+Instalacao (MO2): instale este ZIP como mod. Nao precisa de ESP.
+  F4SE\Plugins\AudioHead.dll
+  F4SE\Plugins\AudioHead\AudioHead.toml     (grupos, slots, atores, legendas, lip, olhar, hello)
+  F4SE\Plugins\AudioHead\HelloCatalog.toml  (77 INFOs de saudacao do jogo)
+  Scripts\AudioHead.pex
+  Scripts\Source\User\AudioHead.psc
+
+Log: Documents\My Games\Fallout4\F4SE\AudioHead.log
+O plugin recusa outro runtime e o Creation Kit. Lip sync, Hello e olhar so ligam
+se as assinaturas de bytes do 1.10.163 conferirem; o log lista cada recurso.
+Audio e legenda nunca dependem deles.
+
+Esta versao ainda nao foi confirmada em jogo (ver docs\STATUS.md no codigo-fonte).
