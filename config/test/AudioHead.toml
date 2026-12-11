@@ -1,0 +1,24 @@
+# Perfil de TESTE do AudioHead (vem no pacote de testes; não use no perfil normal).
+[groups]
+voice = 1.0
+sfx = 0.8
+
+[slots]
+Player = "Sound\\FX\\AudioHeadTest\\Slots\\Player"
+SFX0 = "Sound\\FX\\AudioHeadTest\\SFX"
+
+[actors]
+"00000014" = "Player"   # jogador
+default = "Player"      # qualquer outro ator (Piper incluída) usa o mesmo slot de teste
+
+[captions]
+enable = true
+language = "auto"
+hud = "vanilla"
+
+[lipsync]
+enable = true
+amplitude_fallback = true
+
+[log]
+level = "debug"

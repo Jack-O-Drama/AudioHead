@@ -1,0 +1,78 @@
+# AudioHead.toml - Data\F4SE\Plugins\AudioHead\AudioHead.toml
+# A configuração só é trocada depois de analisada e validada por inteiro
+# (no carregamento e em AudioHead.ReloadConfig()). Erro = mantém a anterior e
+# registra o motivo em Documents\My Games\Fallout4\F4SE\AudioHead.log.
+
+[groups]
+# Ganho base por grupo (0 a 4). SetGroupVolume e DuckGroup multiplicam por cima,
+# junto com o volume da voz e a atenuação por distância do ator.
+voice = 1.0
+sfx = 1.0
+music = 1.0
+
+[slots]
+# Nome do slot (sem diferenciar maiúsculas ASCII) = pasta relativa a Data.
+# A categoria de PlayVoiceFromSlot é uma subpasta direta dessa pasta.
+# PlaySFX(nome) usa o slot SFX0: toca um arquivo de <SFX0>\<nome>\.
+SFX0 = "Sound\\FX\\AudioHead\\SFX"
+# Player = "Sound\\Voice\\AudioHead\\Player"
+
+[actors]
+# FormID completo do ator (8 hexadecimais) = slot. "default" é opcional.
+# "00000014" = "Player"
+# default = "Player"
+
+[captions]
+enable = true        # SetCaptionsEnabled() sobrepõe durante a sessão
+language = "auto"    # "auto" usa sLanguage do jogo; ou "pt", "pt-br", "en"...
+hud = "vanilla"      # "vanilla" = campo de legenda do HUD; "none" = só GetHandleCaption
+
+[lipsync]
+enable = true
+# PCM sem curva LIP utilizável: JawOpen (morph 2) por amplitude (APROXIMAÇÃO).
+amplitude_fallback = true
+# A conversão LIP v1 usa as tabelas de fala/modificadores do próprio jogo, lidas
+# da imagem 1.10.163 depois de conferir as assinaturas (não há mapa identidade).
+
+[limits]
+max_wav_mib = 32
+max_fuz_mib = 32
+
+[headtracking]
+# Olhar do jogador em 3ª pessoa (AudioHead). Age quando um consumidor pede
+# (TrackPlayerHead / TrackHelloSpeaker / SetAmbientHeadTracking) e, com
+# follow_camera, segue a câmera sem precisar de fala.
+# O giro é distribuído pela coluna (SPINE2), peito, pescoço e cabeça, como uma
+# pessoa olhando por cima do ombro. Ângulos em radianos (1 rad ≈ 57°).
+max_yaw = 1.92            # giro total (~110°: quase por cima do ombro)
+max_pitch_up = 0.5        # olhar para cima (~29°)
+max_pitch_down = 0.4      # olhar para baixo (~23°)
+max_yaw_weapon = 0.9      # com arma em punho: só pescoço e cabeça (não desvia a mira)
+# Parcela de cada osso no giro (renormalizada se faltar algum osso).
+share_spine = 0.10
+share_chest = 0.17
+share_neck = 0.28
+share_head = 0.45
+# Movimento: mola amortecida, sem tranco nem passar do ponto.
+smooth_time = 0.16        # s até a cabeça chegar (menor = mais rápido)
+release_time = 0.35       # s para voltar ao neutro
+body_lag = 1.8            # o tronco é este tanto mais lento que a cabeça
+max_speed = 7.0           # rad/s
+dead_zone = 0.03          # tremor menor que isto não chega à cabeça
+max_distance = 1024.0
+invert_yaw = false        # inverta se a cabeça virar para o lado oposto ao alvo
+# Câmera. Desligue follow_camera se usar Smooth HeadTracking ou similar.
+follow_camera = true
+look_at_camera = true     # câmera de frente para o rosto: olha PARA ela
+eye_contact_angle = 0.785 # até este ângulo da frente conta como "de frente"
+camera_max_angle = 2.1    # segue a direção da câmera até aqui; além disso, neutro
+follow_with_weapon_drawn = false
+follow_in_combat = false
+
+[hello]
+capture = true                 # gancho em ShowSubtitle (só se a assinatura conferir)
+speaker_max_distance = 420.0
+catalog = "F4SE\\Plugins\\AudioHead\\HelloCatalog.toml"
+
+[log]
+level = "info"       # debug, info, warn, error

@@ -1,0 +1,259 @@
+# HelloCatalog.toml - reações conhecidas para TakeHelloResponse()
+# INFOs de saudação conhecidas do jogo. FormIDs locais em decimal.
+#
+# Cada entrada: [info."Plugin.esm/FormIDLocalDecimal"], reaction = código, quest opcional.
+# IDs fora do catálogo nunca geram reação (nada é deduzido); podem só orientar o
+# olhar ambiente quando SetAmbientHeadTracking(true).
+#
+# Códigos: 1 cumprimento, 2 elogio, 3 dispensa, 4 boas-vindas, 5 gratidão,
+#          6 provocação, 7 aviso, 8 conversa casual, 9 dispensa neutra,
+#          10 dispensa rude, 11 provocação neutra, 12 provocação rude,
+#          13 aviso neutro, 14 boas-vindas ambíguas.
+
+[info."Fallout4.esm/100274"]
+reaction = 3
+
+[info."Fallout4.esm/101606"]
+reaction = 3
+
+[info."Fallout4.esm/112422"]
+reaction = 4
+
+[info."Fallout4.esm/112423"]
+reaction = 4
+
+[info."Fallout4.esm/127447"]
+reaction = 9
+
+[info."Fallout4.esm/130487"]
+reaction = 13
+
+[info."Fallout4.esm/142960"]
+reaction = 14
+
+[info."Fallout4.esm/145918"]
+reaction = 11
+
+[info."Fallout4.esm/145919"]
+reaction = 12
+
+[info."Fallout4.esm/146424"]
+reaction = 2
+
+[info."Fallout4.esm/176182"]
+reaction = 13
+
+[info."Fallout4.esm/214300"]
+reaction = 4
+
+[info."Fallout4.esm/214301"]
+reaction = 4
+
+[info."Fallout4.esm/214413"]
+reaction = 3
+
+[info."Fallout4.esm/214414"]
+reaction = 3
+
+[info."Fallout4.esm/214417"]
+reaction = 3
+
+[info."Fallout4.esm/249887"]
+reaction = 5
+quest = "Fallout4.esm/392592"
+
+[info."Fallout4.esm/249894"]
+reaction = 2
+quest = "Fallout4.esm/392592"
+
+[info."Fallout4.esm/288008"]
+reaction = 1
+
+[info."Fallout4.esm/288010"]
+reaction = 1
+
+[info."Fallout4.esm/288011"]
+reaction = 1
+
+[info."Fallout4.esm/288015"]
+reaction = 1
+
+[info."Fallout4.esm/294490"]
+reaction = 3
+
+[info."Fallout4.esm/294491"]
+reaction = 9
+
+[info."Fallout4.esm/294507"]
+reaction = 9
+
+[info."Fallout4.esm/294512"]
+reaction = 1
+
+[info."Fallout4.esm/324741"]
+reaction = 7
+
+[info."Fallout4.esm/347023"]
+reaction = 1
+
+[info."Fallout4.esm/400356"]
+reaction = 1
+
+[info."Fallout4.esm/401451"]
+reaction = 1
+
+[info."Fallout4.esm/401453"]
+reaction = 4
+
+[info."Fallout4.esm/408403"]
+reaction = 1
+
+[info."Fallout4.esm/408405"]
+reaction = 1
+
+[info."Fallout4.esm/558855"]
+reaction = 6
+
+[info."Fallout4.esm/788272"]
+reaction = 7
+
+[info."Fallout4.esm/788273"]
+reaction = 7
+
+[info."Fallout4.esm/788279"]
+reaction = 4
+quest = "Fallout4.esm/141834"
+
+[info."Fallout4.esm/821232"]
+reaction = 1
+
+[info."Fallout4.esm/825103"]
+reaction = 5
+quest = "Fallout4.esm/210208"
+
+[info."Fallout4.esm/825251"]
+reaction = 5
+quest = "Fallout4.esm/141834"
+
+[info."Fallout4.esm/846427"]
+reaction = 1
+
+[info."Fallout4.esm/846428"]
+reaction = 1
+
+[info."Fallout4.esm/846434"]
+reaction = 1
+quest = "Fallout4.esm/384740"
+
+[info."Fallout4.esm/846435"]
+reaction = 8
+quest = "Fallout4.esm/384740"
+
+[info."Fallout4.esm/888794"]
+reaction = 6
+
+[info."Fallout4.esm/888795"]
+reaction = 6
+
+[info."Fallout4.esm/888826"]
+reaction = 1
+
+[info."Fallout4.esm/1023597"]
+reaction = 1
+
+[info."Fallout4.esm/1023598"]
+reaction = 1
+
+[info."Fallout4.esm/1023599"]
+reaction = 1
+
+[info."Fallout4.esm/1099058"]
+reaction = 6
+
+[info."Fallout4.esm/1126122"]
+reaction = 5
+quest = "Fallout4.esm/392592"
+
+[info."Fallout4.esm/1253929"]
+reaction = 1
+
+[info."Fallout4.esm/1314035"]
+reaction = 3
+
+[info."Fallout4.esm/1314079"]
+reaction = 1
+
+[info."Fallout4.esm/1437923"]
+reaction = 12
+
+[info."Fallout4.esm/1451249"]
+reaction = 9
+
+[info."Fallout4.esm/1451250"]
+reaction = 3
+
+[info."Fallout4.esm/1468958"]
+reaction = 5
+quest = "Fallout4.esm/278572"
+
+[info."Fallout4.esm/1527707"]
+reaction = 5
+quest = "Fallout4.esm/141806"
+
+[info."Fallout4.esm/1527708"]
+reaction = 5
+quest = "Fallout4.esm/141806"
+
+[info."Fallout4.esm/1560673"]
+reaction = 5
+quest = "Fallout4.esm/1533151"
+
+[info."Fallout4.esm/1560674"]
+reaction = 5
+quest = "Fallout4.esm/1533151"
+
+[info."Fallout4.esm/1560865"]
+reaction = 2
+quest = "Fallout4.esm/1533151"
+
+[info."Fallout4.esm/1560870"]
+reaction = 2
+quest = "Fallout4.esm/1533151"
+
+[info."Fallout4.esm/1577866"]
+reaction = 10
+
+[info."Fallout4.esm/1577870"]
+reaction = 3
+
+[info."Fallout4.esm/1599789"]
+reaction = 4
+
+[info."Fallout4.esm/1699703"]
+reaction = 5
+quest = "Fallout4.esm/141814"
+
+[info."Fallout4.esm/1748417"]
+reaction = 7
+
+[info."Fallout4.esm/1748418"]
+reaction = 7
+
+[info."Fallout4.esm/1754505"]
+reaction = 2
+quest = "Fallout4.esm/210208"
+
+[info."Fallout4.esm/1754829"]
+reaction = 4
+
+[info."Fallout4.esm/1754830"]
+reaction = 4
+
+[info."Fallout4.esm/1755215"]
+reaction = 1
+
+[info."Fallout4.esm/1858087"]
+reaction = 7
+
+[info."Fallout4.esm/1869964"]
+reaction = 1
