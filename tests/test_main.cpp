@@ -829,6 +829,15 @@ TEST(engine_pause_resume_and_lifecycle) {
     CHECK(r.audio.LiveCount() == 0);
 }
 
+TEST(engine_forwards_menus_to_head) {
+    Rig r;
+    r.engine->OnMenuChange("LooksMenu", true);
+    r.engine->OnMenuChange("LooksMenu", false);
+    CHECK(r.head.menus.size() == 2);
+    CHECK(r.head.menus[0].first == "LooksMenu" && r.head.menus[0].second);
+    CHECK(r.head.menus[1].first == "LooksMenu" && !r.head.menus[1].second);
+}
+
 TEST(engine_reload_keeps_old_on_error) {
     Rig r;
     CHECK(r.engine->GetSlotForActor(0x14) == "player");
@@ -1430,6 +1439,24 @@ TEST(engine_concurrent_calls) {
     stop.store(true);
     ui.join();
     CHECK(e.ActiveVoiceCount() == 0);
+}
+
+TEST(headtracking_pause_menus) {
+    // Padrão: criação de personagem e posar pausam o olhar.
+    HeadTrackingParams p;
+    CHECK(MenuPausesHead(p, "LooksMenu") && MenuPausesHead(p, "looksmenu") && MenuPausesHead(p, "ScreenArcherMenu"));
+    CHECK(!MenuPausesHead(p, "PipboyMenu") && !MenuPausesHead(p, "DialogueMenu"));
+    auto c = ParseConfig("[headtracking]\npause_menus = [\"LooksMenu\", \"WorkshopMenu\"]\n");
+    CHECK(c.ok && c.value.warnings.empty());
+    CHECK(MenuPausesHead(c.value.headTracking, "WorkshopMenu") && !MenuPausesHead(c.value.headTracking, "ScreenArcherMenu"));
+    auto none = ParseConfig("[headtracking]\npause_menus = []\n");
+    CHECK(none.ok && !MenuPausesHead(none.value.headTracking, "LooksMenu"));
+    CHECK(!ParseConfig("[headtracking]\npause_menus = \"LooksMenu\"\n").ok);
+    CHECK(!ParseConfig("[headtracking]\npause_menus = [\"\"]\n").ok);
+    CHECK(!ParseConfig("[headtracking]\npause_menus = [1]\n").ok);
+    auto d = ReadAll(std::string(CONFIG_DIR) + "/AudioHead.toml");
+    auto shipped = ParseConfig(std::string_view(reinterpret_cast<const char*>(d.data()), d.size()));
+    CHECK(shipped.ok && MenuPausesHead(shipped.value.headTracking, "LooksMenu"));
 }
 
 TEST(config_headtracking_keys) {

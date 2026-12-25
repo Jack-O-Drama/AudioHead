@@ -1,12 +1,12 @@
-# Testes no jogo — AudioHead 1.1.0
+# Testes no jogo — AudioHead 1.1.1
 
 Nada desta lista foi executado ainda: a coluna "esperado" é o comportamento
 projetado. Preencha "observado" e devolva `AudioHead.log` e `Papyrus.0.log`.
 
 ## Preparação
 
-1. Perfil de teste no MO2: F4SE 0.6.23, `AudioHead-1.1.0.zip` e, abaixo
-   dele, `AudioHead-Testes-1.1.0.zip` (perfil de teste com `log level = debug`).
+1. Perfil de teste no MO2: F4SE 0.6.23, `AudioHead-1.1.1.zip` e, abaixo
+   dele, `AudioHead-Testes-1.1.1.zip` (perfil de teste com `log level = debug`).
 2. Instale também a pasta de diagnóstico do projeto em `Sound\FX\AudioHead\`
    (CurveDiagnostic, FuzDiagnostic, LipDiagnostic, ModifierDiagnostic,
    Tom3Diagnostic, CaptionDiagnostic).
@@ -75,4 +75,6 @@ caminho escolhido.
 | H9 | `follow_camera = true`, gire a câmera devagar em volta do jogador parado | segue a direção da câmera até quase por cima do ombro, sem degraus; de frente para o rosto olha para a câmera; atrás/de lado além de ~120° volta ao neutro; sem tremor parado | |
 | H10 | sacar a arma durante H3/H9 | coluna e peito voltam ao lugar (mira não desvia); cabeça e pescoço seguem até ~50° em H3; em H9 solta (padrão) | |
 | H11 | andar/correr com H9 | sem tranco ao virar o personagem; no log não aparece `nenhuma convenção ... conferiu` | |
+| H12 | `follow_camera = true`, abrir o LooksMenu (espelho ou `slm player`) e girar a câmera | log `olhar: pausado enquanto LooksMenu estiver aberto`; a cabeça fica reta e não segue a câmera; ao fechar, `olhar: retomado` e volta a seguir | |
+| H13 | ScreenArcherMenu aberto posando | cabeça parada na pose; nada de giro | |
 | H8 | com Smooth HeadTracking ativo | sem tremor nem briga: a correção soma à pose dele; o log debug registra quando a pose foi alterada por outro escritor | |

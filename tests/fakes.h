@@ -227,6 +227,8 @@ public:
     bool Available() const override { return true; }
     std::string UnavailableReason() const override { return {}; }
     void SetParams(const HeadTrackingParams& p) override { params = p; }
+    std::vector<std::pair<std::string, bool>> menus;
+    void OnMenu(const std::string& m, bool opening) override { menus.emplace_back(m, opening); }
     void SetTarget(uint32_t t) override {
         target = t;
         ++sets;

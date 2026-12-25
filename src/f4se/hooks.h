@@ -4,6 +4,7 @@
 
 #include <atomic>
 #include <mutex>
+#include <set>
 #include <string>
 
 #include "core/head_rig.h"
@@ -33,6 +34,7 @@ public:
     void SetParams(const HeadTrackingParams& p) override;
     void SetTarget(uint32_t targetHandle) override { target_.store(targetHandle); }
     void Reset() override;
+    void OnMenu(const std::string& menu, bool opening) override;
 
     // Chamado pelo gancho na thread do jogo.
     void BeforeVanillaUpdate();
@@ -53,6 +55,7 @@ private:
     bool disabled_ = false;     // nenhuma convenção conferiu: desliga com aviso
     bool missingLogged_ = false;
     int contested_ = 0;
+    std::set<std::string> pausingMenus_;  // menus de pause_menus abertos agora (minúsculas)
     // Pose aplicada no quadro anterior, por osso (retido por referência intrusiva).
     struct Applied {
         void* node = nullptr;

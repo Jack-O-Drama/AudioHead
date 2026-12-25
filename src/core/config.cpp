@@ -263,6 +263,23 @@ Result<Config> ParseConfig(std::string_view text) {
             else if (key == "follow_camera") flag(h.followCamera);
             else if (key == "follow_with_weapon_drawn") flag(h.followWithWeaponDrawn);
             else if (key == "follow_in_combat") flag(h.followInCombat);
+            else if (key == "pause_menus") {
+                const toml::array* arr = v.as_array();
+                std::vector<std::string> menus;
+                bool good = arr != nullptr;
+                if (arr) {
+                    for (auto&& item : *arr) {
+                        auto name = item.value<std::string>();
+                        if (!name || name->empty() || name->size() > 64) {
+                            good = false;
+                            break;
+                        }
+                        menus.push_back(*name);
+                    }
+                }
+                if (!good) err("[headtracking] pause_menus precisa ser uma lista de nomes de menu, ex.: [\"LooksMenu\"]");
+                else h.pauseMenus = std::move(menus);
+            }
             else if (key == "invert_yaw") {
                 flag(h.invertYaw);
             } else cfg.warnings.push_back("[headtracking] chave desconhecida: " + key);

@@ -4,8 +4,15 @@
 #include <cmath>
 
 #include "core/arbiters.h"
+#include "core/common.h"
 
 namespace ah {
+
+bool MenuPausesHead(const HeadTrackingParams& p, const std::string& menu) {
+    for (const auto& m : p.pauseMenus)
+        if (EqualsIgnoreCaseAscii(m, menu)) return true;
+    return false;
+}
 
 Mat3 Mat3::Identity() { return Mat3{{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}}; }
 

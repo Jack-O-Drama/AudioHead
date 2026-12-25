@@ -768,6 +768,7 @@ void Engine::ResetForLifecycle(ResetReason why, bool onGameThread) {
 
 void Engine::OnMenuChange(const std::string& menu, bool opening) {
     if (opening && menu == "MainMenu") ResetForLifecycle(ResetReason::MainMenu, true);
+    if (deps_.head) deps_.head->OnMenu(menu, opening);
 }
 
 // ================================================================== tick (tarefa de UI)

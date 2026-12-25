@@ -250,7 +250,23 @@ void PlayerHeadYaw::RestoreNowLocked() {
 void PlayerHeadYaw::Reset() {
     std::lock_guard<std::mutex> lock(m_);
     target_.store(0);
+    pausingMenus_.clear();
     resetRequested_ = true;  // aplicado no próximo update, na thread do jogo
+}
+
+void PlayerHeadYaw::OnMenu(const std::string& menu, bool opening) {
+    std::lock_guard<std::mutex> lock(m_);
+    if (opening && menu == "MainMenu") {
+        pausingMenus_.clear();
+        return;
+    }
+    if (!MenuPausesHead(params_, menu)) return;
+    const std::string key = ToLowerAscii(menu);
+    if (opening) {
+        if (pausingMenus_.insert(key).second) AH_INFO("olhar: pausado enquanto %s estiver aberto", menu.c_str());
+    } else if (pausingMenus_.erase(key) && pausingMenus_.empty()) {
+        AH_INFO("olhar: retomado (%s fechado)", menu.c_str());
+    }
 }
 
 void PlayerHeadYaw::BeforeVanillaUpdate() {
@@ -283,6 +299,13 @@ void PlayerHeadYaw::AfterVanillaUpdate(void* playerPtr, float dt) {
         return;
     }
     if (disabled_) return;
+    // LooksMenu, ScreenArcherMenu... (pause_menus): cabeça reta e parada para editar
+    // ou posar. Sem correção aplicada, o osso fica com a pose da animação.
+    if (!pausingMenus_.empty()) {
+        solver_.Snap();
+        camState_ = CameraAimState{};
+        return;
+    }
     // Primeira pessoa: o esqueleto de 3ª pessoa não aparece; zera na hora.
     if (!player || !ThirdPerson()) {
         solver_.Snap();

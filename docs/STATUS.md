@@ -1,4 +1,4 @@
-# Estado — AudioHead 1.1.0 — VERSÃO DE TESTE
+# Estado — AudioHead 1.1.1 — VERSÃO DE TESTE
 
 Alvo: Windows x64, Fallout4.exe **1.10.163**, F4SE **0.6.23**, MO2.
 Escopo: áudio, FUZ/WAV, seleção e slots, mapas, pausa, mixagem, legenda

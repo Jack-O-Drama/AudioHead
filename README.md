@@ -7,7 +7,7 @@ lip sync e o olhar do jogador.
 Inspirado no [**Audio Util**](https://www.nexusmods.com/skyrimspecialedition/mods/186249) do Skyrim e no
 [**Smooth Headtracking**](https://www.nexusmods.com/fallout4/mods/107784) do Fallout 4 (veja [Créditos](#créditos)).
 
-> Versão de teste (1.1.0).
+> Versão de teste (1.1.1).
 
 ## Recursos
 

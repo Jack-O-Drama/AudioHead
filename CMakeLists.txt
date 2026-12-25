@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(AudioHeadFO4 VERSION 1.1.0 LANGUAGES CXX)
+project(AudioHeadFO4 VERSION 1.1.1 LANGUAGES CXX)
 
 # ------------------------------------------------------------------ opções
 option(AUDIOHEAD_BUILD_TESTS "Testes locais do núcleo" ON)

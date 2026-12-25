@@ -4,6 +4,8 @@
 #pragma once
 
 #include <memory>
+#include <string>
+#include <vector>
 
 #include "core/audio_formats.h"
 #include "core/lip.h"
@@ -125,6 +127,9 @@ struct HeadTrackingParams {
     float cameraMaxAngle = 2.10f;
     bool followWithWeaponDrawn = false;
     bool followInCombat = false;
+    // Menus que pausam o olhar (cabeça reta e parada enquanto abertos): criação de
+    // personagem e posar, onde o giro atrapalha.
+    std::vector<std::string> pauseMenus = {"LooksMenu", "ScreenArcherMenu"};
     // Compatibilidade (versões anteriores): exponencial simples.
     float aimRate = 7.0f;
     float releaseRate = 6.0f;
@@ -140,6 +145,14 @@ public:
     virtual void SetTarget(uint32_t targetHandle) = 0;
     // Corta imediatamente (recarga): sem retorno gradual, restaura se ainda for nossa a pose.
     virtual void Reset() = 0;
+    // Abertura/fechamento de menu (nome do jogo, ex.: "LooksMenu").
+    virtual void OnMenu(const std::string& menu, bool opening) {
+        (void)menu;
+        (void)opening;
+    }
 };
+
+// O menu está na lista pause_menus? (sem diferenciar maiúsculas ASCII)
+bool MenuPausesHead(const HeadTrackingParams& p, const std::string& menu);
 
 }  // namespace ah

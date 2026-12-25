@@ -1,4 +1,4 @@
-AudioHead 1.1.0 - VERSAO DE TESTE
+AudioHead 1.1.1 - VERSAO DE TESTE
 Fallout 4 1.10.163 (Old Gen) + F4SE 0.6.23
 
 Instalacao (MO2): instale este ZIP como mod. Nao precisa de ESP.

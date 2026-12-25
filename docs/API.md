@@ -91,7 +91,7 @@ mola amortecida: a cabeça chega primeiro e o tronco acompanha com atraso
 (`body_lag`); ao soltar, tudo volta gradualmente ao neutro (só a 1ª pessoa e a
 recarga zeram na hora). Com arma em punho só pescoço e cabeça giram (até
 `max_yaw_weapon`) para não desviar a mira. Para em pausa, DialogueMenu, perda de
-alvo, outra célula, fora de alcance ou recarga. Sem pedido de fala,
+alvo, nos menus de `pause_menus` (padrão: LooksMenu e ScreenArcherMenu, com a cabeça reta na hora), outra célula, fora de alcance ou recarga. Sem pedido de fala,
 `follow_camera` segue a direção da câmera e olha para ela quando está de frente
 para o rosto; essa regra respeita `follow_with_weapon_drawn` e
 `follow_in_combat`. Não sobrescreve a pose de outros escritores (ex.: Smooth

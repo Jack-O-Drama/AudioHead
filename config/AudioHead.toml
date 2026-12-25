@@ -68,6 +68,9 @@ eye_contact_angle = 0.785 # até este ângulo da frente conta como "de frente"
 camera_max_angle = 2.1    # segue a direção da câmera até aqui; além disso, neutro
 follow_with_weapon_drawn = false
 follow_in_combat = false
+# Menus em que o olhar pausa (cabeça reta, sem seguir a câmera): criação de
+# personagem (LooksMenu) e posar (ScreenArcherMenu). [] = nunca pausa.
+pause_menus = ["LooksMenu", "ScreenArcherMenu"]
 
 [hello]
 capture = true                 # gancho em ShowSubtitle (só se a assinatura conferir)

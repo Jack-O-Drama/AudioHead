@@ -52,5 +52,5 @@ echo === [6/6] pacotes MO2
 python tools\package.py --dll build\AudioHead.dll --pdb build\AudioHead.pdb --pex build\pex\AudioHead.pex --test-pex build\pex\AudioHeadTest.pex --out dist || exit /b 1
 
 echo.
-echo Pronto. Instale dist\AudioHead-1.1.0.zip no MO2; o pacote de testes so num perfil de teste.
+echo Pronto. Instale dist\AudioHead-1.1.1.zip no MO2; o pacote de testes so num perfil de teste.
 endlocal
